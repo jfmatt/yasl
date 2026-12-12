@@ -1,0 +1,20 @@
+load("@gazelle//:def.bzl", "gazelle", "gazelle_binary")
+
+# gazelle:cc_group directory
+
+# googletest's "gtest/gtest.h" is provided by both @googletest//:gtest and
+# :gtest_main; tests need the latter (it supplies main()).
+# gazelle:resolve cc gtest/gtest.h @googletest//:gtest_main
+
+gazelle_binary(
+    name = "gazelle_cc_bin",
+    languages = [
+        "@gazelle//language/proto",
+        "@gazelle_cc//language/cc",
+    ],
+)
+
+gazelle(
+    name = "gazelle",
+    gazelle = ":gazelle_cc_bin",
+)

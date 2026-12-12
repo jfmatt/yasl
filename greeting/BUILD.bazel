@@ -1,0 +1,25 @@
+load("@protobuf//bazel:cc_proto_library.bzl", "cc_proto_library")
+load("@protobuf//bazel:proto_library.bzl", "proto_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+proto_library(
+    name = "greeting_proto",
+    srcs = ["greeting.proto"],
+    visibility = ["//visibility:public"],
+)
+
+cc_proto_library(
+    name = "greeting_cc_proto",
+    visibility = ["//visibility:public"],
+    deps = [":greeting_proto"],
+)
+
+cc_test(
+    name = "greeting_test",
+    srcs = ["greeting_test.cc"],
+    deps = [
+        ":greeting_cc_proto",
+        "@abseil-cpp//absl/strings",
+        "@googletest//:gtest_main",
+    ],
+)

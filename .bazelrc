@@ -1,0 +1,18 @@
+# Native cc_* rules are no longer autoloaded; every BUILD file loads them
+# explicitly from rules_cc instead.
+common --incompatible_disable_autoloads_in_main_repo
+
+build --cxxopt=-std=c++20
+build --host_cxxopt=-std=c++20
+
+# Default: build with the local system toolchain, pinned to clang so the
+# LLVM stack is used instead of whatever gcc happens to be installed.
+# Install with: sudo apt install clang-19 lld-19
+build --repo_env=CC=clang-19
+build --repo_env=CXX=clang++-19
+
+# Opt-in: fully hermetic build using a Bazel-downloaded LLVM distribution,
+# ignoring whatever compiler (if any) is installed locally.
+#   bazel build --config=hermetic //...
+#   bazel test  --config=hermetic //...
+build:hermetic --extra_toolchains=@llvm_toolchain//:all

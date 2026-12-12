@@ -1,0 +1,8 @@
+CompileFlags:
+  # Bazel's -MD/-MF dependency flags are noise to clangd.
+  Remove: [-MD, -MF*, -frandom-seed*]
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+  Designators: Yes
